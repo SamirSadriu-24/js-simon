@@ -4,6 +4,26 @@
 const answerForm = document.getElementById("answers-form");
 const confirmButton = document.getElementById("confirmButton");
 const inputPc = document.querySelectorAll("#answers-form input");
+const countdownContainer = document.getElementById("countdown");
+
+let countdown = 30;
+
+const Timer = setInterval(()=> {
+    countdownContainer.textContent = countdown;
+    countdown--;
+
+    if (countdown < 0){
+        clearInterval(Timer);
+    }else if (countdown > 0 && countdown <= 10){
+        countdownContainer.style.color = "red";
+
+    }else if (countdown > 10 && countdown < 20){
+        countdownContainer.style.color = "orange";
+
+    }else if (countdown >= 21){
+        countdownContainer.style.color = "green";
+    }
+}, 1000)
 
 
 function ShowPcForm(answerForm, confirmButton) {
@@ -46,7 +66,7 @@ setTimeout(() => {
     inputPc.forEach(input => input.value = "");
     ShowAnswerForm(answerForm, confirmButton);
     newIstruction.innerText = "Ridigita i numeri che ricordi, l'ordine non importa!"
-}, 30000);
+}, 31000);
 
 //ora prendiamo i dati inseriti dall'utente una volta che pigia il bottone.
 
