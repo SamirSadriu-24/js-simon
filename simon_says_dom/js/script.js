@@ -14,7 +14,7 @@ const Timer = setInterval(()=> {
 
     if (countdown < 0){
         clearInterval(Timer);
-    }else if (countdown > 0 && countdown <= 10){
+    }else if (countdown > 0 && countdown <= 9){
         countdownContainer.style.color = "red";
 
     }else if (countdown > 10 && countdown < 20){
